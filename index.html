@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satin BD — সাটিন</title>
+<meta name="description" content="Offline bilingual EN/বাংলা guide to satin weave in Bangladesh: facts, types, fabric planner, float model, log and quiz.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="row between">
+      <h1>Satin BD <span class="bn">সাটিন</span></h1>
+      <button id="langToggle" type="button">বাংলা</button>
+    </div>
+    <p id="tagline">Satin is a weave, not a fibre — an offline bilingual guide for Bangladesh's garment floors, boutiques and classrooms.</p>
+    <nav id="tabs" aria-label="Sections">
+      <button type="button" data-tab="guide" class="active">Guide</button>
+      <button type="button" data-tab="types">Types</button>
+      <button type="button" data-tab="planner">Planner</button>
+      <button type="button" data-tab="weave">Weave</button>
+      <button type="button" data-tab="log">Log</button>
+      <button type="button" data-tab="quiz">Quiz</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="tab-guide" class="tab active">
+    <h2 data-i18n="guideH">Guide — 8 source-labelled facts</h2>
+    <div id="facts" class="grid"></div>
+  </section>
+  <section id="tab-types" class="tab">
+    <h2 data-i18n="typesH">Types of satin</h2>
+    <div class="row">
+      <input id="typeSearch" type="search" placeholder="Search types…" aria-label="Search types">
+      <select id="typeFilter" aria-label="Filter types">
+        <option value="all">All</option><option value="fibre">By fibre</option><option value="weave">By weave/finish</option><option value="fav">Favourites</option>
+      </select>
+    </div>
+    <div id="types" class="grid"></div>
+    <p id="typesEmpty" class="muted" hidden>No types match. Try another search.</p>
+  </section>
+  <section id="tab-planner" class="tab">
+    <h2 data-i18n="plannerH">Fabric planner</h2>
+    <p class="muted" data-i18n="plannerP">Pieces × metres per piece, with width and GSM, gives total cloth, area and weight. Price is optional and only yours — none is bundled.</p>
+    <form id="planForm" class="form">
+      <label>Pieces <input id="planPieces" type="number" min="1" step="1" value="100" required></label>
+      <label>Metres / piece <input id="planMetres" type="number" min="0.01" step="0.01" value="1.5" required></label>
+      <label>Width (m) <input id="planWidth" type="number" min="0.1" step="0.01" value="1.5" required></label>
+      <label>GSM <input id="planGsm" type="number" min="1" step="1" value="100" required></label>
+      <label>Price / metre (Tk, optional) <input id="planPrice" type="number" min="0" step="0.01" placeholder="—"></label>
+      <button type="submit" data-i18n="calc">Calculate</button>
+    </form>
+    <div id="planOut" class="out" aria-live="polite"></div>
+  </section>
+  <section id="tab-weave" class="tab">
+    <h2 data-i18n="weaveH">Weave float model + GSM converter</h2>
+    <p class="muted" data-i18n="weaveP">A simplified model: harness h floats over h−1 yarns and under 1. Face share is the model's warp share of the face, not a lab measurement.</p>
+    <form id="weaveForm" class="form">
+      <label>Harness
+        <select id="weaveHarness"><option value="4">4 (crowfoot)</option><option value="5" selected>5 (classic)</option><option value="8">8 (long float)</option></select>
+      </label>
+      <label>GSM <input id="gsmInput" type="number" min="1" step="1" value="100" required></label>
+      <button type="submit" data-i18n="calc2">Calculate</button>
+    </form>
+    <div id="weaveOut" class="out" aria-live="polite"></div>
+  </section>
+  <section id="tab-log" class="tab">
+    <h2 data-i18n="logH">Cloth log (metres)</h2>
+    <form id="logForm" class="form">
+      <label>Date <input id="logDate" type="date" required></label>
+      <label>Kind
+        <select id="logKind"><option value="buy">Buy</option><option value="use">Use</option><option value="garments">Garments out</option></select>
+      </label>
+      <label>Metres <input id="logMetres" type="number" min="0.01" step="0.01" value="10" required></label>
+      <label>Note <input id="logNote" type="text" maxlength="120" placeholder="optional"></label>
+      <button type="submit" data-i18n="add">Add entry</button>
+    </form>
+    <p id="logMsg" class="muted" aria-live="polite"></p>
+    <div id="logTotals" class="out"></div>
+    <ul id="logList"></ul>
+    <h3 data-i18n="dataH">Your data</h3>
+    <div class="row">
+      <button id="exportBtn" type="button">Export JSON</button>
+      <label class="fileBtn">Import JSON <input id="importFile" type="file" accept="application/json" hidden></label>
+      <button id="eraseBtn" type="button" class="danger">Erase all</button>
+    </div>
+    <p id="dataMsg" class="muted" aria-live="polite"></p>
+  </section>
+  <section id="tab-quiz" class="tab">
+    <h2 data-i18n="quizH">Quiz — 8 questions</h2>
+    <p id="quizBest" class="muted"></p>
+    <div id="quizBox"></div>
+  </section>
+</main>
+<footer class="wrap muted">
+  <p>Satin BD · Factory run #785 · Offline, zero network requests. Facts are source-labelled in the Guide; company claims are labelled as company claims.</p>
+</footer>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
